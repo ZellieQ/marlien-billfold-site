@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marlien Billfold — Recovery &amp; Billing for Medical Practices</title>
+<meta name="description" content="Marlien Billfold reviews the payer remittances you already receive, finds the revenue that leaks through them, and works it under a signed scope — recovery for 20% of amounts that actually collect, billed monthly against verified payments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #064e48;
+  --teal-deep: #123b2d;
+  --sage: #8fa396;
+  --sage-soft: #bfd4c6;
+  --mint: #9fe3da;
+  --cream: #f7f4ed;
+  --paper: #fcfbf7;
+  --ink: #182019;
+  --muted: #3a453d;
+  --blush: #f3e3de;
+  --sand: #f2e7cc;
+  --line: #e2eae2;
+  --serif: "Fraunces", Georgia, serif;
+  --mono: "IBM Plex Mono", "Courier New", monospace;
+  --sans: -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink);
+       font-family: var(--sans); line-height: 1.6; }
+a { color: var(--teal); }
+.mono { font-family: var(--mono); }
+
+.ticker { background: var(--teal-deep); color: var(--mint); overflow: hidden;
+          white-space: nowrap; font-family: var(--mono); font-size: 12px;
+          padding: 8px 0; }
+.ticker span { display: inline-block; padding-left: 100%; animation: tick 30s linear infinite; }
+@keyframes tick { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+header { background: var(--paper); border-bottom: 1px solid var(--line);
+         padding: 16px 24px; display: flex; justify-content: space-between;
+         align-items: baseline; position: sticky; top: 0; z-index: 10; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 20px;
+         color: var(--teal-deep); }
+.brand small { font-family: var(--mono); font-weight: 400; font-size: 11px;
+               color: var(--sage); margin-left: 10px; }
+header nav { font-family: var(--mono); font-size: 12.5px; }
+header nav a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+header nav a:hover { color: var(--teal); }
+
+main { max-width: 1000px; margin: 0 auto; padding: 0 20px 64px; }
+.hero { padding: 64px 0 44px; }
+.hero h1 { font-family: var(--serif); font-weight: 600;
+           font-size: clamp(30px, 4.6vw, 48px); margin: 0 0 18px;
+           max-width: 860px; line-height: 1.15; color: var(--teal-deep); }
+.hero p.sub { font-size: 18px; color: var(--muted); max-width: 740px; margin: 0 0 26px; }
+.cta { display: inline-block; background: var(--teal); color: #fff;
+       padding: 13px 26px; border-radius: 4px; text-decoration: none;
+       font-family: var(--mono); font-weight: 600; font-size: 14px; }
+.cta.ghost { background: transparent; color: var(--teal);
+             border: 1.5px solid var(--teal); margin-left: 10px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 40px; margin-top: 30px;
+         font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.stats b { font-size: 20px; color: var(--teal-deep); display: block;
+           font-family: var(--serif); }
+
+section { background: var(--paper); border: 1px solid var(--line);
+          border-radius: 6px; padding: 36px 38px; margin-top: 24px; }
+.kicker { font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+          letter-spacing: 1.5px; color: var(--sage); margin: 0 0 8px; }
+h2 { font-family: var(--serif); font-weight: 600; font-size: 26px;
+     margin: 0 0 8px; color: var(--teal-deep); }
+h3 { font-family: var(--serif); font-weight: 600; font-size: 19px;
+     margin: 24px 0 8px; color: var(--teal-deep); }
+.lede { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
+
+.program { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 26px; }
+.program:first-of-type { border-top: none; margin-top: 10px; padding-top: 0; }
+.tag { display: inline-block; background: var(--sand); color: var(--teal-deep);
+       border-radius: 3px; padding: 3px 12px; font-family: var(--mono);
+       font-weight: 600; font-size: 12.5px; margin-bottom: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 14px; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+.grid2 h4 { font-family: var(--mono); margin: 0 0 8px; font-size: 12px;
+            text-transform: uppercase; letter-spacing: 1px; color: var(--sage); }
+.grid2 ul { margin: 0; padding-left: 18px; font-size: 14.5px; }
+.grid2 li { margin: 6px 0; }
+
+.watch { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+         gap: 14px; margin-top: 16px; }
+.watch > div { border-radius: 4px; padding: 18px 20px; font-size: 14.5px; }
+.watch .risk { background: var(--blush); border-left: 4px solid #b5563e; }
+.watch .warn { background: var(--sand); border-left: 4px solid #c9a24a; }
+.watch .watchv { background: var(--sage-soft); border-left: 4px solid var(--sage); }
+.watch b { font-family: var(--mono); text-transform: uppercase; font-size: 12px;
+           letter-spacing: 1px; display: block; margin-bottom: 6px; }
+
+.steps { counter-reset: step; margin-top: 16px; padding: 0; list-style: none; }
+.steps li { counter-increment: step; padding: 14px 0 14px 58px; position: relative;
+            border-top: 1px solid var(--line); font-size: 15px; }
+.steps li::before { content: counter(step, decimal-leading-zero); position: absolute;
+                    left: 0; top: 12px; font-family: var(--mono); font-weight: 600;
+                    font-size: 15px; color: var(--teal); }
+.findings { background: var(--cream); border: 1px solid var(--line);
+            border-radius: 4px; padding: 18px 20px; font-family: var(--mono);
+            font-size: 13px; line-height: 1.7; margin-top: 14px; }
+.findings b { color: var(--teal-deep); }
+
+table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14.5px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+     letter-spacing: 1px; color: var(--sage); }
+td.price { font-family: var(--mono); font-weight: 600; color: var(--teal-deep); }
+
+.faq dt { font-family: var(--serif); font-weight: 600; font-size: 16px;
+          margin-top: 20px; color: var(--teal-deep); }
+.faq dd { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+.note { font-size: 14px; color: var(--muted); }
+.qualify { background: var(--sand); border-radius: 4px; padding: 14px 18px;
+           font-size: 14.5px; margin-top: 14px; }
+footer { background: var(--teal-deep); color: var(--sage-soft); text-align: center;
+         font-family: var(--mono); font-size: 12.5px; padding: 28px 16px 44px;
+         margin-top: 40px; }
+footer a { color: var(--mint); }
+</style>
+</head>
+<body>
+
+<div class="ticker"><span>free denial review · recovery fee only on what actually collects · nothing billed without your written confirmation · flat published fees · every action audited · free denial review · recovery fee only on what actually collects · nothing billed without your written confirmation ·</span></div>
+
+<header>
+  <span class="brand">Marlien Billfold <small>by Marlien LLC</small></span>
+  <nav>
+    <a href="#programs">Programs</a>
+    <a href="#leaks">The three leaks</a>
+    <a href="#rules">How we work</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+
+<div class="hero">
+  <h1>Your payers already told you where the money leaks. Marlien Billfold reads the map.</h1>
+  <p class="sub">Every 835 remittance your payers send shows denials that were never
+  worked, payments below your contracted rates, and visits that never became claims.
+  Billfold — the recovery and billing product from Marlien, the credentialing team
+  behind marlien.co — reads that map, works what you confirm, and is paid only from
+  what actually collects.</p>
+  <a class="cta" href="#contact">Ask about the free review</a>
+  <a class="cta ghost" href="#programs">Read the programs</a>
+  <div class="stats">
+    <div><b>Free</b> denial review, report yours to keep</div>
+    <div><b>20%</b> recovery fee — only on collections</div>
+    <div><b>100%</b> of work confirmed before it moves</div>
+    <div><b>Every action</b> recorded in an audit trail</div>
+  </div>
+</div>
+
+<section id="built-on">
+  <p class="kicker">Built on your data</p>
+  <h2>Runs on the files you already receive</h2>
+  <p class="lede">No new software to adopt and no system migration. Billfold runs on
+  standard exports and the feeds described in your signed scope:</p>
+  <table>
+    <tr><th>Input</th><th>What it is</th><th>How you provide it</th></tr>
+    <tr><td>Payer remittances (835)</td><td>What payers paid, adjusted, or denied — and why, by code</td><td>Portal export or the feed specified in your signed scope</td></tr>
+    <tr><td>Appointment schedule</td><td>What your practice actually saw</td><td>CSV export from your scheduling system</td></tr>
+    <tr><td>Payer price file (optional)</td><td>Your contracted rates per code</td><td>Contract exhibit or payer portal download</td></tr>
+    <tr><td>Clinical confirmation</td><td>Your review of specific findings</td><td>Your call — per finding, never bulk</td></tr>
+  </table>
+</section>
+
+<section id="programs">
+  <p class="kicker">Programs</p>
+  <h2>Four programs, one platform, one audit trail</h2>
+  <p class="lede">Each is sold on its own signed order under Marlien's standard terms.
+  Pick one, stack them, or hand us the whole revenue cycle.</p>
+
+  <div class="program">
+    <span class="tag">FREE · QUALIFICATIONS APPLY</span>
+    <h3>Denial Review</h3>
+    <p class="lede">Your remittance history analyzed, with every adjustment separated
+    into real denials vs. contractual write-offs, reported in plain language — not
+    codes. The report is yours to keep whether or not you ever engage us.</p>
+    <div class="grid2">
+      <div>
+        <h4>The report contains</h4>
+        <ul>
+          <li>Denied dollars by payer and reason, explained</li>
+          <li>Recoverable amounts with appeal windows and urgency ranking</li>
+          <li>Payments below your contracted rates</li>
+          <li>Claims approaching filing deadlines, with dates</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Boundaries</h4>
+        <ul>
+          <li>One lookback window, one report, per the signed order</li>
+          <li>Longer lookbacks and schedule reconciliation are separate programs</li>
+          <li>Qualifications: at least $15,000/month collected across at least
+          3 active payers; smaller practices can order the Missed Charge Audit</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="program">
+    <span class="tag">$495 · ONE LOCATION · 12-MONTH LOOKBACK · UP TO 10,000 VISITS</span>
+    <h3>Missed Charge Audit</h3>
+    <p class="lede">Your appointment schedule against your billed claims. Encounters
+    that were worked but never generated a claim are services your practice performed
+    for free. Each finding shows the visit, days since service, the payer's
+    filing-window urgency, and estimated value from your own payment history.</p>
+    <div class="grid2">
+      <div>
+        <h4>Method</h4>
+        <ul>
+          <li>Schedule feed matched to billed claims on patient, date of service, rendering provider</li>
+          <li>Unmatched encounters ranked by days since service</li>
+          <li>Exposure estimated conservatively from your remittance history</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Boundaries</h4>
+        <ul>
+          <li>Every finding requires your clinical confirmation before a claim exists</li>
+          <li>Additional locations +$250 each; larger volumes or lookbacks quoted in writing</li>
+          <li>Encounters confirmed from a pre-engagement audit are worked under Denial Recovery at 20% of collected amounts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="program">
+    <span class="tag">20% OF AMOUNTS RECOVERED · NOTHING RECOVERED, NOTHING OWED</span>
+    <h3>Denial Recovery</h3>
+    <p class="lede">We work the recoverable money the review or audit found: denied
+    claims appealed within their windows, underpayments refiled against your
+    contracted rates, front-end rejections corrected and resubmitted. The fee is
+    twenty percent of amounts <em>actually received by you</em>, verified on the
+    payer's own payment file, invoiced monthly against verified collections.</p>
+    <div class="grid2">
+      <div>
+        <h4>What we work</h4>
+        <ul>
+          <li>Commercial denials with appeal rights</li>
+          <li>Medicare Advantage and marketplace-plan denials per their plan processes</li>
+          <li>Underpayments against your contracted fee schedule</li>
+          <li>Front-end rejections corrected and resubmitted</li>
+          <li>Encounters confirmed under a pre-engagement Missed Charge Audit</li>
+        </ul>
+      </div>
+      <div>
+        <h4>What we don't — quoted separately, flat fee</h4>
+        <ul>
+          <li>Traditional Medicare, Georgia Medicaid, and Texas Medicaid claims: worked only under a flat fee quoted in writing before the work begins</li>
+          <li>Patient-responsibility balances — part of the billing scope</li>
+          <li>Claims past their filing or appeal deadline — reported as expired, with the amount and window that lapsed</li>
+          <li>A 180-day tail applies after termination to claims we already worked</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="program">
+    <span class="tag">6% OF COLLECTIONS · MONTHLY</span>
+    <h3>Billing &amp; RCM</h3>
+    <p class="lede">Charge-to-cash under one audited platform: charges validated by
+    fifteen edits before submission, acknowledgments monitored, payments posted with
+    exceptions routed to people, denials worked by priority, patient statements issued
+    and receipted. Claim submission flows through the clearinghouse arrangement
+    specified in your signed billing scope.</p>
+    <div class="findings" style="margin-top:14px"><b>Claims unpaid before your start date?</b> They are not billed at the
+    6% rate — they are worked under <b>Denial Recovery at 20% of amounts actually
+    collected</b> (traditional Medicare / Georgia / Texas Medicaid by flat fee quoted
+    first). Your start-date aging report draws the line, so nothing is double-counted
+    and nothing is hidden.</div>
+    <div class="grid2">
+      <div>
+        <h4>What it includes</h4>
+        <ul>
+          <li>Pre-submission scrubbing: bundling, modifiers, authorization, eligibility, duplicates, and payer-specific denial history</li>
+          <li>Acknowledgment monitoring — rejected claims flagged for correction</li>
+          <li>Underpayment detection against your contracted rates</li>
+          <li>Patient statements, payment receipting, and aging</li>
+        </ul>
+      </div>
+      <div>
+        <h4>What you see monthly</h4>
+        <ul>
+          <li>Recovered, prevented, in-flight, and underpaid dollars — measured on your payment files</li>
+          <li>Per-payer and per-reason breakdowns</li>
+          <li>The audit trail behind every submission and appeal</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leaks">
+  <p class="kicker">The practice gap map</p>
+  <h2>Three leaks, by severity</h2>
+  <p class="lede">Practices lose revenue the same three ways. The review measures all
+  three on your own data and tells you which one is yours.</p>
+  <div class="watch">
+    <div class="risk">
+      <b style="color:#b5563e">Risk</b>
+      Denials and expired windows. Money already lost or about to be lost —
+      appeal rights close at 90–180 days for most commercial payers. Worked
+      first, or reported as expired.
+    </div>
+    <div class="warn">
+      <b style="color:#c9a24a">Warn</b>
+      Underpayments. The payer paid, but below your contracted rate. We detect
+      them against your fee schedule and refile for the difference where the
+      scope allows.
+    </div>
+    <div class="watchv">
+      <b style="color:#3a453d">Watch</b>
+      Unbilled encounters. Visits that cleared scheduling and never became a
+      claim. Found by reconciling your schedule against billed claims, ranked
+      by how long they've sat unbilled.
+    </div>
+  </div>
+</section>
+
+<section id="findings">
+  <p class="kicker">Findings</p>
+  <h2>What a finding looks like</h2>
+  <p class="lede">Every finding names the claim, the payer, the evidence, the
+  dollars, and the clock. Nothing is called a missed charge or a recoverable
+  amount until your practice confirms it.</p>
+  <div class="findings"><b>Claim PM-1007 · commercial payer · orthopedic surgery · DOS 2026-10-05</b><br>
+  Denied CO-197 — "precertification/authorization absent," <b>$1,500</b>.<br>
+  Evidence: authorization window on file does not cover the date of surgery.
+  Urgency: appeal window open. Action if confirmed: appeal with the
+  authorization record.<br><br>
+  <b>Visit 2026-11-04 · established patient · never billed</b><br>
+  Evidence: appointment on the schedule, no claim on file. Days since
+  service: 24. Urgency: routine. Action if confirmed: create and submit
+  the claim under the billing scope.<br><br>
+  <b>Claim PM-1001 · commercial payer · DOS 2026-09-15</b><br>
+  Paid $180.00 of a $230.00 allowed amount — <b>$50 underpayment</b>.
+  Evidence: contracted rate vs. remittance line. Action: refile with the
+  remittance comparison; fee applies only if the correction actually pays.</div>
+</section>
+
+<section id="rules">
+  <p class="kicker">How we work</p>
+  <h2>Operating rules</h2>
+  <ol class="steps">
+    <li><b>You send the data you already have.</b> A portal export of remittances;
+    for billing clients, an appointment export from your scheduling system.
+    Nothing is re-entered that your staff already entered once.</li>
+    <li><b>We analyze it read-only.</b> Denials, underpayments, unbilled
+    encounters, filing-window deadlines — every finding names the claim, the
+    evidence, the dollar value, and the clock.</li>
+    <li><b>Nothing moves without your written confirmation.</b> We never bill a
+    claim you haven't approved, never change a claim unilaterally, never
+    bulk-submit. Every action is recorded with who did it and when.</li>
+    <li><b>Recovery fees follow collections.</b> The recovery fee is measured on
+    amounts that actually arrive, verified on the payer's payment file — not on
+    findings, hours, or reports. The Missed Charge Audit is a flat fee, whatever
+    the findings.</li>
+    <li><b>The root cause is fixed once.</b> When findings trace to a broken
+    handoff, the report says so — fixing it once ends the category, not just
+    the claim.</li>
+  </ol>
+</section>
+
+<section id="pricing">
+  <p class="kicker">Pricing</p>
+  <h2>Every standard price, before you talk to anyone</h2>
+  <table>
+    <tr><th>Program</th><th>Price</th></tr>
+    <tr><td>Denial Review (remittance scan + report; qualifications apply)</td><td class="price">Free</td></tr>
+    <tr><td>Missed Charge Audit (one location, 12-month lookback, up to 10,000 visits)</td><td class="price">$495 one-time</td></tr>
+    <tr><td>Additional audit location</td><td class="price">+$250 each</td></tr>
+    <tr><td>Denial Recovery</td><td class="price">20% of amounts recovered</td></tr>
+    <tr><td>Billing &amp; RCM (full charge-to-cash, $15k/mo+ collections)</td><td class="price">6% of collections</td></tr>
+    <tr><td>Traditional Medicare, Georgia Medicaid, Texas Medicaid recovery</td><td class="price">Flat fee, quoted in writing first</td></tr>
+    <tr><td>Credentialing Maintenance</td><td class="price">$129 / provider / month</td></tr>
+  </table>
+  <p class="note" style="margin-top:12px">The recovery fee is 20% of amounts actually
+  received, verified on payer remittances, invoiced monthly against verified
+  collections — nothing recovered in a month, no fee for that month. The Missed
+  Charge Audit is a flat fee regardless of findings. Credentialing, payer
+  enrollment, and CAQH services are priced on the main Marlien schedule.</p>
+</section>
+
+<section id="faq">
+  <p class="kicker">FAQ</p>
+  <h2>Questions we get before the first export</h2>
+  <dl class="faq">
+    <dt>What do you need from us for the free review?</dt>
+    <dd>A portal export of your remittance history, after two short forms are
+    signed (a standard BAA and a signed order under our standard terms). Practices
+    collecting at least $15,000/month across at least 3 active payers qualify.</dd>
+
+    <dt>Which payers can Denial Recovery work?</dt>
+    <dd>Commercial plans, Medicare Advantage, and marketplace plans under the 20%
+    contingent fee. Traditional Medicare and Georgia/Texas Medicaid claims are
+    worked only under a flat fee quoted in writing first. Claims past their
+    filing or appeal deadlines are reported as expired, not worked.</dd>
+
+    <dt>What if the review finds nothing?</dt>
+    <dd>You keep the report: your denial rate, match rate, and aging quantified
+    on your own data. Longer lookbacks are available when payers pay slowly.</dd>
+
+    <dt>Do you replace our EHR or scheduling system?</dt>
+    <dd>No. Your systems stay, and your staff never re-enter data they already
+    entered once. Claim submission flows through the clearinghouse arrangement
+    specified in your signed scope.</dd>
+
+    <dt>Who confirms findings before anything is billed?</dt>
+    <dd>Your practice does, finding by finding. We never bill an unconfirmed
+    visit, never change a claim unilaterally, never bulk-submit. Every
+    confirmation is recorded with who approved it.</dd>
+
+    <dt>How exactly is the 20% measured?</dt>
+    <dd>On amounts actually received by your practice, verified line-by-line on
+    payer remittances, attributed to claims we worked under the signed scope.
+    Routine clean-claim payments are excluded. Invoiced monthly against verified
+    collections; nothing recovered in a month, no fee for that month.</dd>
+
+    <dt>Do you guarantee recovery or payer approval?</dt>
+    <dd>No — and any firm that does should worry you. We perform the work with
+    reasonable care, rank it by urgency and odds, and report outcomes honestly.
+    Payers alone decide what they pay.</dd>
+  </dl>
+</section>
+
+<section id="security">
+  <p class="kicker">Security &amp; compliance</p>
+  <h2>Before any data moves</h2>
+  <table>
+    <tr><th>Question</th><th>Answer</th></tr>
+    <tr><td>Do you handle our patients' data?</td><td>Only after a signed Business Associate Agreement — before that, we never touch PHI.</td></tr>
+    <tr><td>How does data reach you?</td><td>Through an agreed secure channel set up at engagement. PHI is never sent by ordinary email.</td></tr>
+    <tr><td>Who can see the working system?</td><td>Access requires an individual account; every sign-in, approval, submission, and correction is recorded in an append-only audit trail.</td></tr>
+    <tr><td>Do you use our data to train AI models?</td><td>No. The BAA prohibits selling PHI, using it for marketing, or training machine-learning models on it. Analysis is for your recovery only.</td></tr>
+    <tr><td>What happens to our data if we stop?</td><td>At termination, records are returned in a reasonably usable format and remaining PHI is securely destroyed or protected per the BAA's disposition terms.</td></tr>
+    <tr><td>What if something goes wrong?</td><td>Security incidents and impermissible disclosures are reported without unreasonable delay and no later than ten business days after discovery, per the BAA.</td></tr>
+  </table>
+</section>
+
+<section id="contact">
+  <p class="kicker">Contact</p>
+  <h2>Start with the free review</h2>
+  <p class="lede">A standard BAA and a signed order under our standard terms, then
+  your office manager exports the remittance history. You get the report —
+  whether or not you ever hire us.</p>
+  <p style="font-size:15px">
+    <b>Phone:</b> 404-609-1056<br>
+    <b>Email:</b> <a href="mailto:hello@marlien.co">hello@marlien.co</a><br>
+    <b>Mail:</b> Marlien LLC, PO Box 5241, Columbus, GA 31906
+  </p>
+  <p class="note">Send PHI only through the secure channel set up at engagement —
+  never by ordinary email.</p>
+</section>
+
+</main>
+<footer>
+  HIPAA business-associate agreement signed before any PHI is handled ·
+  credentialing &amp; enrollment at
+  <a href="https://www.marlien.co">marlien.co</a> ·
+  © Marlien LLC · Columbus, GA · <a href="mailto:hello@marlien.co">hello@marlien.co</a>
+</footer>
+</body>
+</html>
